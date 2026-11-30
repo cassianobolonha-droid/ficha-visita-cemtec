@@ -69,6 +69,7 @@ body.painel .main{max-width:1240px;padding:24px 20px 40px}
 .kl{font-size:12px;font-weight:600;color:var(--mt)}
 .kv{font-size:26px;font-weight:800;margin:6px 0 2px}
 .ks{font-size:11px;color:var(--mt)}
+.ks.filt{color:#92400e;font-weight:700}
 .cg{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:16px;margin-bottom:18px}
 .cw{position:relative;height:250px}
 .fg{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
@@ -146,14 +147,18 @@ th{background:#f8fafc;color:#475569;font-weight:700;font-size:11px;text-transfor
 .fp{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin-bottom:10px}
 .fp .cd{display:flex;flex-direction:column;gap:5px}
 .fp .cd span{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase}
-.fdash{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;margin-bottom:6px}
+.fdash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto auto;gap:10px;align-items:end;margin-bottom:8px}
 .fdash .cd{display:flex;flex-direction:column;gap:5px;min-width:0}
 .fdash .cd span{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase}
 .fdash .cd .btn{width:100%}
-.fpainel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end;margin-bottom:6px}
+.fpainel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto auto;gap:10px;align-items:end;margin-bottom:8px}
 .fpainel .cd{display:flex;flex-direction:column;gap:5px;min-width:0}
 .fpainel .cd span{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase}
 .fpainel .cd .btn{width:100%}
+.fativo{display:none;align-items:center;gap:8px;flex-wrap:wrap;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:12px;font-weight:600;padding:8px 11px;border-radius:8px;margin-bottom:10px;line-height:1.4}
+.fativo.on{display:flex}
+.fativo b{color:#78350f}
+.fativo .btn{margin-left:auto}
 .fresumo{font-size:12px;color:#475569;padding:4px 0 10px;border-bottom:1px solid var(--br);margin-bottom:8px}
 .fresumo strong{color:var(--bd)}
 .patal{display:flex;gap:6px;flex-wrap:wrap}
@@ -301,11 +306,11 @@ th{background:#f8fafc;color:#475569;font-weight:700;font-size:11px;text-transfor
     </div>
   </div>
   <div class="kg">
-    <div class="kc"><div class="kl">Total de Visitas</div><div class="kv" id="kpiTotal">0</div><div class="ks">Registros na base</div></div>
-    <div class="kc l"><div class="kl">Visitas Hoje</div><div class="kv" id="kpiToday">0</div><div class="ks" id="kpiTodayDate">—</div></div>
-    <div class="kc y"><div class="kl">Unidades Atendidas</div><div class="kv" id="kpiUnits">0</div><div class="ks">Escolas distintas</div></div>
-    <div class="kc g"><div class="kl">Taxa de Assinatura</div><div class="kv" id="kpiSignedRate">0%</div><div class="ks" id="kpiPendingText">0 pendentes</div></div>
-    <div class="kc a"><div class="kl">Tempo Médio</div><div class="kv" id="kpiAvgTime">0 min</div><div class="ks">Permanência</div></div>
+    <div class="kc"><div class="kl">Total de Visitas</div><div class="kv" id="kpiTotal">0</div><div class="ks" id="kpiTotalKs">Registros na base</div></div>
+    <div class="kc l"><div class="kl">Visitas Hoje</div><div class="kv" id="kpiToday">0</div><div class="ks" id="kpiTodayKs">—</div></div>
+    <div class="kc y"><div class="kl">Unidades Atendidas</div><div class="kv" id="kpiUnits">0</div><div class="ks" id="kpiUnitsKs">Escolas distintas</div></div>
+    <div class="kc g"><div class="kl">Taxa de Assinatura</div><div class="kv" id="kpiSignedRate">0%</div><div class="ks" id="kpiSignedKs">0 pendentes</div></div>
+    <div class="kc a"><div class="kl">Tempo Médio</div><div class="kv" id="kpiAvgTime">0 min</div><div class="ks" id="kpiAvgKs">Permanência</div></div>
   </div>
   <div class="cg">
     <div class="card"><div class="ct" style="margin-bottom:10px">Visitas por Unidade</div><div class="cw"><canvas id="chartUnits"></canvas></div></div>
@@ -319,10 +324,11 @@ th{background:#f8fafc;color:#475569;font-weight:700;font-size:11px;text-transfor
       <div class="cd"><span>Até</span><input type="date" id="dashAte" onchange="renderDashboard()"></div>
       <div class="cd"><span>Servidor</span><select id="dashServ" onchange="renderDashboard()"><option value="">Todos</option></select></div>
       <div class="cd"><span>Unidade</span><select id="dashUnid" onchange="renderDashboard()"><option value="">Todas</option></select></div>
+      <div class="cd"><span>&nbsp;</span><button class="btn bp" type="button" onclick="atualizarDash()">🔄 Atualizar</button></div>
       <div class="cd"><span>&nbsp;</span><button class="btn bo" type="button" onclick="limparFiltrosDash()">Limpar</button></div>
     </div>
+    <div class="fativo" id="dashAviso"></div>
     <div class="fresumo" id="dashResumo">—</div>
-    <div class="dica" style="margin-bottom:8px">Os filtros valem apenas para esta tabela. Os indicadores acima seguem o total da base.</div>
     <div class="tw">
       <table>
         <thead><tr><th>Protocolo</th><th>Data</th><th>Servidor</th><th>Unidade</th><th>Responsável</th><th>Status</th><th>Ações</th></tr></thead>
@@ -568,14 +574,14 @@ th{background:#f8fafc;color:#475569;font-weight:700;font-size:11px;text-transfor
     </div>
 
     <div class="kgp">
-      <div class="kc"><div class="kl">Total de Visitas</div><div class="kv" id="pTotal">0</div><div class="ks">Todas as suas</div></div>
-      <div class="kc l"><div class="kl">Visitas Hoje</div><div class="kv" id="pHoje">0</div><div class="ks" id="pHojeData">—</div></div>
-      <div class="kc y"><div class="kl">Este Mês</div><div class="kv" id="pMes">0</div><div class="ks">Visitas no mês</div></div>
-      <div class="kc a"><div class="kl">Tempo Médio</div><div class="kv" id="pMedia">—</div><div class="ks">Permanência</div></div>
-      <div class="kc y"><div class="kl">Escolas Atendidas</div><div class="kv" id="pUnidQtd">0</div><div class="ks">Unidades distintas</div></div>
-      <div class="kc g"><div class="kl">Taxa de Assinatura</div><div class="kv" id="pTaxa">0%</div><div class="ks">Das suas visitas</div></div>
-      <div class="kc g"><div class="kl">Assinadas</div><div class="kv" id="pAssin">0</div><div class="ks">Com PDF no Drive</div></div>
-      <div class="kc w"><div class="kl">Pendentes</div><div class="kv" id="pPend">0</div><div class="ks">Faltam assinar</div></div>
+      <div class="kc"><div class="kl">Total de Visitas</div><div class="kv" id="pTotal">0</div><div class="ks" id="pTotalKs">Todas as suas</div></div>
+      <div class="kc l"><div class="kl">Visitas Hoje</div><div class="kv" id="pHoje">0</div><div class="ks" id="pHojeKs">—</div></div>
+      <div class="kc y"><div class="kl">Este Mês</div><div class="kv" id="pMes">0</div><div class="ks" id="pMesKs">Visitas no mês</div></div>
+      <div class="kc a"><div class="kl">Tempo Médio</div><div class="kv" id="pMedia">—</div><div class="ks" id="pMediaKs">Permanência</div></div>
+      <div class="kc y"><div class="kl">Escolas Atendidas</div><div class="kv" id="pUnidQtd">0</div><div class="ks" id="pUnidKs">Unidades distintas</div></div>
+      <div class="kc g"><div class="kl">Taxa de Assinatura</div><div class="kv" id="pTaxa">0%</div><div class="ks" id="pTaxaKs">Das suas visitas</div></div>
+      <div class="kc g"><div class="kl">Assinadas</div><div class="kv" id="pAssin">0</div><div class="ks" id="pAssinKs">Com PDF no Drive</div></div>
+      <div class="kc w"><div class="kl">Pendentes</div><div class="kv" id="pPend">0</div><div class="ks" id="pPendKs">Faltam assinar</div></div>
     </div>
 
     <div class="cg">
@@ -587,13 +593,14 @@ th{background:#f8fafc;color:#475569;font-weight:700;font-size:11px;text-transfor
     <div class="card">
       <div class="ct" style="margin-bottom:10px">Minhas Visitas</div>
       <div class="fpainel">
-        <div class="cd"><span>De</span><input type="date" id="pDe" onchange="renderPainelTabela()"></div>
-        <div class="cd"><span>Até</span><input type="date" id="pAte" onchange="renderPainelTabela()"></div>
-        <div class="cd"><span>Unidade</span><select id="pUnid" onchange="renderPainelTabela()"><option value="">Todas</option></select></div>
+        <div class="cd"><span>De</span><input type="date" id="pDe" onchange="renderPainelTudo()"></div>
+        <div class="cd"><span>Até</span><input type="date" id="pAte" onchange="renderPainelTudo()"></div>
+        <div class="cd"><span>Unidade</span><select id="pUnid" onchange="renderPainelTudo()"><option value="">Todas</option></select></div>
+        <div class="cd"><span>&nbsp;</span><button class="btn bp" type="button" onclick="carregarPainel(true)">🔄 Atualizar</button></div>
         <div class="cd"><span>&nbsp;</span><button class="btn bo" type="button" onclick="limparFiltrosPainel()">Limpar</button></div>
       </div>
+      <div class="fativo" id="pAviso"></div>
       <div class="fresumo" id="pResumo">—</div>
-      <div class="dica" style="margin-bottom:8px">Os filtros valem apenas para esta tabela. Os indicadores e gráficos acima seguem o total das suas visitas.</div>
       <div class="tw">
         <table>
           <thead><tr><th>Protocolo</th><th>Data</th><th>Unidade</th><th>Entrada</th><th>Saída</th><th>Duração</th><th>Status</th><th>PDF</th></tr></thead>
@@ -2060,6 +2067,10 @@ async function carregarPainel(silent){
   }
 }
 
+function painelFiltrosAtivos(){
+  return !!(valorDe('pDe')||valorDe('pAte')||valorDe('pUnid'));
+}
+
 function painelFiltrado(){
   var lista=((window._painelDados||{}).visitas||[]);
   var de=valorDe('pDe');
@@ -2091,11 +2102,164 @@ function renderPainelFiltros(){
   sel.value=(unis.indexOf(atual)>-1)?atual:'';
 }
 
-function renderPainelTabela(){
-  var todas=((window._painelDados||{}).visitas||[]);
-  var list=painelFiltrado();
-  var tb=document.getElementById('pTabelaBody');
+function calcResumoLocal(lista){
+  var hoje=todayISO();
+  var mesAtual=hoje.slice(0,7);
+  var assinadas=0,pendentes=0,doMes=0,qtdHoje=0,totalMin=0,comDur=0;
+  var unidades={};
+  (lista||[]).forEach(function(v){
+    if(!v)return;
+    if(v.status==='signed')assinadas++;else pendentes++;
+    var d=String(v.data||'');
+    if(d.slice(0,7)===mesAtual)doMes++;
+    if(d===hoje)qtdHoje++;
+    var m=calcDurationMinutes(v.entrada,v.saida);
+    if(m!==null){totalMin+=m;comDur++;}
+    var u=String(v.unidade||'').trim();
+    if(u)unidades[u]=(unidades[u]||0)+1;
+  });
+  var media=comDur?Math.round(totalMin/comDur):0;
+  var total=(lista||[]).length;
+  return {
+    total:total,
+    doMes:doMes,
+    qtdHoje:qtdHoje,
+    assinadas:assinadas,
+    pendentes:pendentes,
+    mediaMin:media,
+    mediaTxt:media?formatMinutes(media):'—',
+    totalMin:totalMin,
+    unidades:Object.keys(unidades).length,
+    taxa:(total?Math.round(assinadas/total*100):0),
+    porUnidade:Object.keys(unidades).map(function(k){
+      return {unidade:k,total:unidades[k]};
+    }).sort(function(a,b){return b.total-a.total;}).slice(0,8)
+  };
+}
 
+function mesesGrafico(lista,de,ate){
+  var chaves=[];
+  if(de&&ate){
+    var ini=new Date(de+'T12:00:00');
+    var fim=new Date(ate+'T12:00:00');
+    if(!isNaN(ini.getTime())&&!isNaN(fim.getTime())&&ini<=fim){
+      var y=ini.getFullYear(),m=ini.getMonth(),guarda=0;
+      while(guarda<36){
+        var d=new Date(y,m,1);
+        if(d>fim)break;
+        chaves.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));
+        m++;if(m>11){m=0;y++;}
+        guarda++;
+      }
+    }
+  }
+  if(!chaves.length){
+    var hoje=new Date();
+    for(var i=5;i>=0;i--){
+      var d2=new Date(hoje.getFullYear(),hoje.getMonth()-i,1);
+      chaves.push(d2.getFullYear()+'-'+String(d2.getMonth()+1).padStart(2,'0'));
+    }
+  }
+  var cont={};
+  (lista||[]).forEach(function(v){
+    var k=String(v.data||'').slice(0,7);
+    if(k)cont[k]=(cont[k]||0)+1;
+  });
+  return chaves.map(function(k){
+    var p=k.split('-');
+    return {k:k,label:MESES_CURTOS[Number(p[1])-1]+'/'+p[0].slice(-2),total:(cont[k]||0)};
+  });
+}
+
+function marcarKpi(idKs,texto,ativo){
+  var el=document.getElementById(idKs);
+  if(!el)return;
+  el.textContent=texto;
+  el.classList.toggle('filt',!!ativo);
+}
+
+function renderPainelTudo(){
+  var todas=((window._painelDados||{}).visitas||[]);
+  var ativo=painelFiltrosAtivos();
+  var list=painelFiltrado();
+  var r=calcResumoLocal(list);
+  var hoje=todayISO();
+
+  var set=function(id,v){var e=document.getElementById(id);if(e)e.textContent=v;};
+  set('pTotal',r.total);
+  set('pHoje',r.qtdHoje);
+  set('pMes',r.doMes);
+  set('pMedia',r.mediaTxt);
+  set('pUnidQtd',r.unidades);
+  set('pTaxa',r.taxa+'%');
+  set('pAssin',r.assinadas);
+  set('pPend',r.pendentes);
+
+  marcarKpi('pTotalKs',ativo?'No período filtrado':'Todas as suas',ativo);
+  marcarKpi('pHojeKs',formatDateBR(hoje),false);
+  marcarKpi('pMesKs',ativo?'No período filtrado':'Visitas no mês',ativo);
+  marcarKpi('pMediaKs',ativo?'No período filtrado':'Permanência',ativo);
+  marcarKpi('pUnidKs',ativo?'No período filtrado':'Unidades distintas',ativo);
+  marcarKpi('pTaxaKs',ativo?'No período filtrado':'Das suas visitas',ativo);
+  marcarKpi('pAssinKs',ativo?'No período filtrado':'Com PDF no Drive',ativo);
+  marcarKpi('pPendKs',ativo?'No período filtrado':'Faltam assinar',ativo);
+
+  if(typeof Chart!=='undefined'){
+    var cvU=document.getElementById('pChartUnid');
+    if(cvU){
+      var arrU=r.porUnidade;
+      if(charts['pChartUnid'])charts['pChartUnid'].destroy();
+      charts['pChartUnid']=new Chart(cvU,{
+        type:'bar',
+        data:{
+          labels:arrU.map(function(x){return String(x.unidade).slice(0,24);}),
+          datasets:[{data:arrU.map(function(x){return x.total;}),backgroundColor:'#003580',borderRadius:6}]
+        },
+        options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}
+      });
+    }
+
+    var cvS=document.getElementById('pChartStatus');
+    if(cvS){
+      if(charts['pChartStatus'])charts['pChartStatus'].destroy();
+      charts['pChartStatus']=new Chart(cvS,{
+        type:'doughnut',
+        data:{
+          labels:['Assinadas','Pendentes'],
+          datasets:[{data:[r.assinadas,r.pendentes],backgroundColor:['#16a34a','#FBC02D'],borderWidth:0}]
+        },
+        options:{responsive:true,maintainAspectRatio:false,cutout:'62%'}
+      });
+    }
+
+    var cvM=document.getElementById('pChartMes');
+    if(cvM){
+      var meses=mesesGrafico(list,valorDe('pDe'),valorDe('pAte'));
+      if(charts['pChartMes'])charts['pChartMes'].destroy();
+      charts['pChartMes']=new Chart(cvM,{
+        type:'bar',
+        data:{
+          labels:meses.map(function(m){return m.label;}),
+          datasets:[{data:meses.map(function(m){return m.total;}),backgroundColor:'#009FE3',borderRadius:6}]
+        },
+        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}
+      });
+    }
+  }
+
+  var aviso=document.getElementById('pAviso');
+  if(aviso){
+    if(ativo){
+      aviso.classList.add('on');
+      aviso.innerHTML='🔎 <b>Filtro ativo</b> — exibindo <b>'+list.length+'</b> de <b>'+todas.length+'</b> visita(s)'+
+        '<button type="button" class="btn bo sm" onclick="limparFiltrosPainel()">Limpar</button>';
+    }else{
+      aviso.classList.remove('on');
+      aviso.innerHTML='';
+    }
+  }
+
+  var tb=document.getElementById('pTabelaBody');
   if(tb){
     tb.innerHTML=list.map(function(v){
       var dur=v.duracao||formatMinutes(calcDurationMinutes(v.entrada,v.saida))||'—';
@@ -2114,12 +2278,10 @@ function renderPainelTabela(){
 
   var res=document.getElementById('pResumo');
   if(res){
-    var mins=list.map(function(v){return calcDurationMinutes(v.entrada,v.saida);}).filter(function(x){return x!==null;});
-    var total=mins.reduce(function(a,b){return a+b;},0);
-    var assinadas=list.filter(function(v){return v.status==='signed';}).length;
+    var assinadasLocal=list.filter(function(v){return v.status==='signed';}).length;
     res.innerHTML='Exibindo <strong>'+list.length+'</strong> de <strong>'+todas.length+'</strong> visita(s)'+
-      (mins.length?' · '+formatMinutes(total)+' no período':'')+
-      ' · <strong>'+assinadas+'</strong> assinada(s)';
+      (r.totalMin?' · '+formatMinutes(r.totalMin)+' no período':'')+
+      ' · <strong>'+assinadasLocal+'</strong> assinada(s)';
   }
 }
 
@@ -2130,28 +2292,10 @@ function limparFiltrosPainel(){
   });
   var sel=document.getElementById('pUnid');
   if(sel)sel.value='';
-  renderPainelTabela();
-}
-
-function dadosPainelMeses(lista){
-  var hoje=new Date();
-  var meses=[];
-  for(var i=5;i>=0;i--){
-    var d=new Date(hoje.getFullYear(),hoje.getMonth()-i,1);
-    var k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
-    meses.push({k:k,label:MESES_CURTOS[d.getMonth()]+'/'+String(d.getFullYear()).slice(-2),total:0});
-  }
-  var idx={};
-  meses.forEach(function(m){idx[m.k]=m;});
-  lista.forEach(function(v){
-    var k=String(v.data||'').slice(0,7);
-    if(idx[k])idx[k].total++;
-  });
-  return meses;
+  renderPainelTudo();
 }
 
 function renderPainel(d){
-  var r=d.resumo||{};
   var nome=d.servidor||(painelGenerico()?'Painel do Servidor':decodeURIComponent(modoPainel||''));
   var dep=d.departamento||'';
   var elNome=document.getElementById('painelNome');
@@ -2160,68 +2304,9 @@ function renderPainel(d){
   var bnp=document.getElementById('btnNovaFichaPainel');
   if(bnp)bnp.href=linkNovaFichaPainel(nome,dep);
 
-  var todas=(d.visitas||[]);
-  var hoje=todayISO();
-  var qtdHoje=todas.filter(function(v){return String(v.data||'')===hoje;}).length;
-  var taxa=(r.total?Math.round((r.assinadas||0)/r.total*100):0)+'%';
-
-  var set=function(id,v){var e=document.getElementById(id);if(e)e.textContent=v;};
-  set('pTotal',r.total||0);
-  set('pHoje',qtdHoje);
-  set('pHojeData',formatDateBR(hoje));
-  set('pMes',r.doMes||0);
-  set('pMedia',r.mediaTxt||'—');
-  set('pUnidQtd',r.unidades||0);
-  set('pTaxa',taxa);
-  set('pAssin',r.assinadas||0);
-  set('pPend',r.pendentes||0);
-
-  if(typeof Chart!=='undefined'){
-    var arrUnid=(r.porUnidade||[]);
-    var cvU=document.getElementById('pChartUnid');
-    if(cvU){
-      if(charts['pChartUnid'])charts['pChartUnid'].destroy();
-      charts['pChartUnid']=new Chart(cvU,{
-        type:'bar',
-        data:{
-          labels:arrUnid.map(function(x){return String(x.unidade).slice(0,24);}),
-          datasets:[{data:arrUnid.map(function(x){return x.total;}),backgroundColor:'#003580',borderRadius:6}]
-        },
-        options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}
-      });
-    }
-
-    var cvS=document.getElementById('pChartStatus');
-    if(cvS){
-      if(charts['pChartStatus'])charts['pChartStatus'].destroy();
-      charts['pChartStatus']=new Chart(cvS,{
-        type:'doughnut',
-        data:{
-          labels:['Assinadas','Pendentes'],
-          datasets:[{data:[(r.assinadas||0),(r.pendentes||0)],backgroundColor:['#16a34a','#FBC02D'],borderWidth:0}]
-        },
-        options:{responsive:true,maintainAspectRatio:false,cutout:'62%'}
-      });
-    }
-
-    var cvM=document.getElementById('pChartMes');
-    if(cvM){
-      var meses=dadosPainelMeses(todas);
-      if(charts['pChartMes'])charts['pChartMes'].destroy();
-      charts['pChartMes']=new Chart(cvM,{
-        type:'bar',
-        data:{
-          labels:meses.map(function(m){return m.label;}),
-          datasets:[{data:meses.map(function(m){return m.total;}),backgroundColor:'#009FE3',borderRadius:6}]
-        },
-        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}
-      });
-    }
-  }
-
   window._painelDados=d;
   renderPainelFiltros();
-  renderPainelTabela();
+  renderPainelTudo();
 }
 
 function sairPainel(){
@@ -3238,6 +3323,10 @@ function acoesCell(v,listaNome,idx){
 }
 
 /* ============ DASHBOARD ============ */
+function filtrosDashAtivos(){
+  return !!(valorDe('dashDe')||valorDe('dashAte')||valorDe('dashServ')||valorDe('dashUnid'));
+}
+
 function renderDashFiltros(){
   var elS=document.getElementById('dashServ');
   if(elS){
@@ -3292,30 +3381,52 @@ function limparFiltrosDash(){
   renderDashboard();
 }
 
+function atualizarDash(){
+  showToast('Atualizando da planilha...');
+  syncTudo(true).then(function(){
+    renderDashboard();
+    showToast('Atualizado — '+visits.length+' ficha(s).');
+  }).catch(function(){
+    showToast('Não foi possível atualizar. Verifique a conexão.');
+  });
+}
+
 function renderDashboard(){
+  renderDashFiltros();
+
   var today=todayISO();
-  var total=visits.length;
-  var signed=visits.filter(function(v){return v.status==='signed';}).length;
+  var filtradas=listaDashFiltrada();
+  var ativo=filtrosDashAtivos();
+  var base=filtradas;
+
+  var total=base.length;
+  var signed=base.filter(function(v){return v.status==='signed';}).length;
   var pending=total-signed;
-  var durs=visits.map(function(v){return calcDurationMinutes(v.entrada,v.saida);}).filter(function(x){return x!==null;});
+  var durs=base.map(function(v){return calcDurationMinutes(v.entrada,v.saida);}).filter(function(x){return x!==null;});
   var avg=durs.length?Math.round(durs.reduce(function(a,b){return a+b;},0)/durs.length):0;
+
   var set=function(id,txt){
     var el=document.getElementById(id);
     if(el)el.textContent=txt;
   };
   set('kpiTotal',total);
-  set('kpiToday',visits.filter(function(v){return v.data===today;}).length);
-  set('kpiTodayDate',formatDateBR(today));
-  set('kpiUnits',new Set(visits.map(function(v){return v.unidade;})).size);
+  set('kpiToday',base.filter(function(v){return v.data===today;}).length);
+  set('kpiUnits',new Set(base.map(function(v){return v.unidade;})).size);
   set('kpiSignedRate',(total?Math.round(signed/total*100):0)+'%');
-  set('kpiPendingText',pending+' pendente(s)');
   set('kpiAvgTime',formatMinutes(avg)||'0 min');
-  var badge=document.getElementById('navPendingBadge');
-  if(badge)badge.textContent=pending;
 
-  var countBy=function(k){
+  marcarKpi('kpiTotalKs',ativo?'No período filtrado':'Registros na base',ativo);
+  marcarKpi('kpiTodayKs',formatDateBR(today),false);
+  marcarKpi('kpiUnitsKs',ativo?'No período filtrado':'Escolas distintas',ativo);
+  marcarKpi('kpiSignedKs',pending+' pendente(s)',ativo);
+  marcarKpi('kpiAvgKs',ativo?'No período filtrado':'Permanência',ativo);
+
+  var badge=document.getElementById('navPendingBadge');
+  if(badge)badge.textContent=visits.filter(function(v){return v.status!=='signed';}).length;
+
+  var countBy=function(k,lista){
     var m={};
-    visits.forEach(function(v){m[v[k]]=(m[v[k]]||0)+1;});
+    lista.forEach(function(v){m[v[k]]=(m[v[k]]||0)+1;});
     return Object.entries(m).sort(function(a,b){return b[1]-a[1];}).slice(0,6);
   };
   var mk=function(id,cfg){
@@ -3324,8 +3435,8 @@ function renderDashboard(){
     if(charts[id])charts[id].destroy();
     charts[id]=new Chart(canvas,cfg);
   };
-  var uD=countBy('unidade');
-  var dD=countBy('departamento');
+  var uD=countBy('unidade',base);
+  var dD=countBy('departamento',base);
   mk('chartUnits',{
     type:'bar',
     data:{labels:uD.map(function(x){return String(x[0]).slice(0,22);}),datasets:[{data:uD.map(function(x){return x[1];}),backgroundColor:'#003580',borderRadius:6}]},
@@ -3342,9 +3453,6 @@ function renderDashboard(){
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}
   });
 
-  renderDashFiltros();
-
-  var filtradas=listaDashFiltrada();
   var recentes=filtradas.slice(0,LIMITE_ULTIMAS);
   window._dashList=recentes;
 
@@ -3361,13 +3469,25 @@ function renderDashboard(){
     '</tr>';
   }).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--mt);padding:20px">Nenhuma visita encontrada com estes filtros.</td></tr>';
 
+  var aviso=document.getElementById('dashAviso');
+  if(aviso){
+    if(ativo){
+      aviso.classList.add('on');
+      aviso.innerHTML='🔎 <b>Filtro ativo</b> — exibindo <b>'+filtradas.length+'</b> de <b>'+visits.length+'</b> visita(s)'+
+        '<button type="button" class="btn bo sm" onclick="limparFiltrosDash()">Limpar</button>';
+    }else{
+      aviso.classList.remove('on');
+      aviso.innerHTML='';
+    }
+  }
+
   var resumo=document.getElementById('dashResumo');
   if(resumo){
     var mins=filtradas.map(function(v){return calcDurationMinutes(v.entrada,v.saida);}).filter(function(x){return x!==null;});
     var tot=mins.reduce(function(a,b){return a+b;},0);
     var assinadas=filtradas.filter(function(v){return v.status==='signed';}).length;
     var extra=(filtradas.length>LIMITE_ULTIMAS)?' · mostrando as '+LIMITE_ULTIMAS+' mais recentes':'';
-    resumo.innerHTML='Exibindo <strong>'+filtradas.length+'</strong> de <strong>'+total+'</strong> visita(s)'+
+    resumo.innerHTML='Exibindo <strong>'+filtradas.length+'</strong> de <strong>'+visits.length+'</strong> visita(s)'+
       (mins.length?' · '+formatMinutes(tot)+' no período':'')+
       ' · <strong>'+assinadas+'</strong> assinada(s)'+extra;
   }
