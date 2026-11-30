@@ -28,7 +28,7 @@ body.prof .main{max-width:900px}
 body.assinar .side,body.assinar .mhead,body.assinar .ptop{display:none!important}
 body.assinar .main{max-width:760px;padding:16px}
 body.painel .side,body.painel .mhead,body.painel .ptop{display:none!important}
-body.painel .main{max-width:1040px;padding:24px 20px 40px}
+body.painel .main{max-width:1240px;padding:24px 20px 40px}
 .pacoes{display:flex;gap:8px;flex-wrap:wrap}
 .shell{display:flex;flex:1;min-height:calc(100vh - 5px)}
 .side{width:270px;background:linear-gradient(180deg,#003580,#002359);color:#fff;display:flex;flex-direction:column;padding:20px 16px;position:sticky;top:0;height:calc(100vh - 5px);z-index:40;transition:transform .25s}
@@ -49,6 +49,7 @@ body.painel .main{max-width:1040px;padding:24px 20px 40px}
 .ph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
 .pt h1{font-size:23px;font-weight:800;color:var(--bd)}
 .pt p{font-size:13px;color:var(--mt);margin-top:3px}
+.ptag{display:inline-block;background:#e8f1fb;color:var(--bd);border:1px solid #bfdbfe;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;margin-bottom:6px}
 .hacts{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 15px;border-radius:10px;font-size:13px;font-weight:600;border:1px solid transparent;cursor:pointer;font-family:inherit;text-decoration:none}
 .bp{background:var(--bd);color:#fff}.ba{background:var(--bl);color:#fff}.bs{background:var(--ok);color:#fff}
@@ -61,8 +62,10 @@ body.painel .main{max-width:1040px;padding:24px 20px 40px}
 .ch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .ct{font-size:16px;font-weight:700;color:var(--bd)}
 .kg{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px}
+.kgp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
 .kc{background:#fff;border:1px solid var(--br);border-radius:var(--rd);padding:16px;border-top:4px solid var(--bd)}
 .kc.l{border-top-color:var(--bl)}.kc.y{border-top-color:var(--yl)}.kc.g{border-top-color:var(--ok)}.kc.a{border-top-color:var(--wn)}
+.kc.w{border-top-color:#b45309}
 .kl{font-size:12px;font-weight:600;color:var(--mt)}
 .kv{font-size:26px;font-weight:800;margin:6px 0 2px}
 .ks{font-size:11px;color:var(--mt)}
@@ -200,13 +203,13 @@ th{background:#f8fafc;color:#475569;font-weight:700;font-size:11px;text-transfor
 .resumo .lr.full span{background:#fafafa;border:1px solid var(--br);border-radius:6px;padding:8px;white-space:pre-wrap;font-size:13px}
 .lnkrow{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--br)}
 .lnkrow .nm{flex:1;font-size:13px;font-weight:600;color:#334155}
-@media(max-width:1100px){.kg{grid-template-columns:repeat(3,1fr)}.cg{grid-template-columns:1fr}}
+@media(max-width:1100px){.kg{grid-template-columns:repeat(3,1fr)}.kgp{grid-template-columns:repeat(2,1fr)}.cg{grid-template-columns:1fr}}
 @media(max-width:860px){
 .mhead{display:flex}
 .side{position:fixed;left:0;top:5px;bottom:0;transform:translateX(-100%)}
 .side.open{transform:translateX(0)}
 .main{padding:16px 14px 36px}
-.kg{grid-template-columns:repeat(2,1fr)}
+.kg,.kgp{grid-template-columns:repeat(2,1fr)}
 .fg,.fb{grid-template-columns:1fr}
 .l3{grid-template-columns:1fr}
 .objlist{max-height:210px}
@@ -552,24 +555,35 @@ th{background:#f8fafc;color:#475569;font-weight:700;font-size:11px;text-transfor
 
   <div id="painelConteudo" style="display:none">
     <div class="ph">
-      <div class="pt"><h1 id="painelNome">—</h1><p>Suas visitas registradas. Somente você vê estes dados.</p></div>
+      <div class="pt">
+        <span class="ptag">Meu Painel</span>
+        <h1 id="painelNome">—</h1>
+        <p>Suas visitas registradas. Somente você vê estes dados.</p>
+      </div>
       <div class="hacts">
+        <a class="btn bp" id="btnNovaFichaPainel" href="#" target="_blank" rel="noopener">✍️ Nova ficha</a>
         <button class="btn bo" onclick="carregarPainel(true)">🔄 Atualizar</button>
         <button class="btn bdx" onclick="sairPainel()">🚪 Sair</button>
       </div>
     </div>
-    <div class="kg" style="grid-template-columns:repeat(3,1fr)">
+
+    <div class="kgp">
       <div class="kc"><div class="kl">Total de Visitas</div><div class="kv" id="pTotal">0</div><div class="ks">Todas as suas</div></div>
-      <div class="kc l"><div class="kl">Este Mês</div><div class="kv" id="pMes">0</div><div class="ks">Visitas no mês</div></div>
+      <div class="kc l"><div class="kl">Visitas Hoje</div><div class="kv" id="pHoje">0</div><div class="ks" id="pHojeData">—</div></div>
+      <div class="kc y"><div class="kl">Este Mês</div><div class="kv" id="pMes">0</div><div class="ks">Visitas no mês</div></div>
       <div class="kc a"><div class="kl">Tempo Médio</div><div class="kv" id="pMedia">—</div><div class="ks">Permanência</div></div>
       <div class="kc y"><div class="kl">Escolas Atendidas</div><div class="kv" id="pUnidQtd">0</div><div class="ks">Unidades distintas</div></div>
+      <div class="kc g"><div class="kl">Taxa de Assinatura</div><div class="kv" id="pTaxa">0%</div><div class="ks">Das suas visitas</div></div>
       <div class="kc g"><div class="kl">Assinadas</div><div class="kv" id="pAssin">0</div><div class="ks">Com PDF no Drive</div></div>
-      <div class="kc" style="border-top-color:var(--wn)"><div class="kl">Pendentes</div><div class="kv" id="pPend">0</div><div class="ks">Faltam assinar</div></div>
+      <div class="kc w"><div class="kl">Pendentes</div><div class="kv" id="pPend">0</div><div class="ks">Faltam assinar</div></div>
     </div>
-    <div class="card">
-      <div class="ct" style="margin-bottom:10px">Visitas por Unidade</div>
-      <div class="cw"><canvas id="pChartUnid"></canvas></div>
+
+    <div class="cg">
+      <div class="card"><div class="ct" style="margin-bottom:10px">Visitas por Unidade</div><div class="cw"><canvas id="pChartUnid"></canvas></div></div>
+      <div class="card"><div class="ct" style="margin-bottom:10px">Status das Assinaturas</div><div class="cw"><canvas id="pChartStatus"></canvas></div></div>
+      <div class="card"><div class="ct" style="margin-bottom:10px">Visitas por Mês</div><div class="cw"><canvas id="pChartMes"></canvas></div></div>
     </div>
+
     <div class="card">
       <div class="ct" style="margin-bottom:10px">Minhas Visitas</div>
       <div class="fpainel">
@@ -579,6 +593,7 @@ th{background:#f8fafc;color:#475569;font-weight:700;font-size:11px;text-transfor
         <div class="cd"><span>&nbsp;</span><button class="btn bo" type="button" onclick="limparFiltrosPainel()">Limpar</button></div>
       </div>
       <div class="fresumo" id="pResumo">—</div>
+      <div class="dica" style="margin-bottom:8px">Os filtros valem apenas para esta tabela. Os indicadores e gráficos acima seguem o total das suas visitas.</div>
       <div class="tw">
         <table>
           <thead><tr><th>Protocolo</th><th>Data</th><th>Unidade</th><th>Entrada</th><th>Saída</th><th>Duração</th><th>Status</th><th>PDF</th></tr></thead>
@@ -706,6 +721,7 @@ const LOGO_URL='https://lh3.googleusercontent.com/d/'+DRIVE_LOGO_ID;
 const OBJETIVO_MIN_CHARS=25;
 const AREA_MINIMA_ASSINATURA=0.02;
 const LIMITE_ULTIMAS=6;
+const MESES_CURTOS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 
 const DEFAULT_LISTS={servidores:[],departamentos:[],unidades:[],objetivos:[],responsaveis:[],
   paresServidor:[],paresUnidade:[],servidoresPorDepartamento:[],responsaveisPorUnidade:[],objetivosPorDepartamento:[]};
@@ -736,6 +752,8 @@ const isProfessorMode=params.get('modo')==='ficha';
 const modoAssinar=params.get('assinar')||'';
 const codigoAssinar=params.get('c')||'';
 const modoPainel=params.get('painel')||'';
+const prefServidor=params.get('servidor')||'';
+const prefDepto=params.get('depto')||'';
 const autoState={depto:false,serv:false,unidade:false,resp:false,prog:false};
 
 function normaliza(s){
@@ -1757,6 +1775,9 @@ function initAccessMode(){
     if(el)el.href=linkPainel;
   });
 
+  var bnp=document.getElementById('btnNovaFichaPainel');
+  if(bnp)bnp.href=baseUrl+'?modo=ficha';
+
   if(modoPainel){
     iniciarPainel();
     return;
@@ -1786,11 +1807,25 @@ function initAccessMode(){
   if(modo==='ficha'){
     document.body.classList.add('prof');
     switchView('new');
+    aplicarPrefillServidor();
     return;
   }
 
   document.getElementById('pinGate').classList.add('open');
   setTimeout(function(){document.getElementById('pinInput').focus();},100);
+}
+
+function aplicarPrefillServidor(){
+  if(!isProfessorMode||!prefServidor)return;
+  if(valorDe('fServidor').trim())return;
+  if(prefDepto)preencherAuto('fDepartamento',prefDepto,'depto');
+  preencherAuto('fServidor',prefServidor,'serv');
+  autoState.serv=true;
+  mostrarHint('hintServ','ok','✅ Servidor identificado pelo seu painel.');
+  aplicarAutoUnidade();
+  renderObjLista();
+  atualizarContadorObjetivo();
+  atualizarTodosCombos();
 }
 
 function verifyPin(){
@@ -1892,6 +1927,14 @@ async function carregarNomesPainel(){
       preencherNomesPainel(json.listas.servidores);
     }
   }catch(e){}
+}
+
+function linkNovaFichaPainel(nome,dep){
+  var base=window.location.href.split('?')[0];
+  var q='?modo=ficha';
+  if(nome)q+='&servidor='+encodeURIComponent(nome);
+  if(dep)q+='&depto='+encodeURIComponent(dep);
+  return base+q;
 }
 
 function iniciarPainel(){
@@ -2090,32 +2133,90 @@ function limparFiltrosPainel(){
   renderPainelTabela();
 }
 
+function dadosPainelMeses(lista){
+  var hoje=new Date();
+  var meses=[];
+  for(var i=5;i>=0;i--){
+    var d=new Date(hoje.getFullYear(),hoje.getMonth()-i,1);
+    var k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+    meses.push({k:k,label:MESES_CURTOS[d.getMonth()]+'/'+String(d.getFullYear()).slice(-2),total:0});
+  }
+  var idx={};
+  meses.forEach(function(m){idx[m.k]=m;});
+  lista.forEach(function(v){
+    var k=String(v.data||'').slice(0,7);
+    if(idx[k])idx[k].total++;
+  });
+  return meses;
+}
+
 function renderPainel(d){
   var r=d.resumo||{};
   var nome=d.servidor||(painelGenerico()?'Painel do Servidor':decodeURIComponent(modoPainel||''));
+  var dep=d.departamento||'';
   var elNome=document.getElementById('painelNome');
   if(elNome)elNome.textContent=nome||'Painel do Servidor';
 
+  var bnp=document.getElementById('btnNovaFichaPainel');
+  if(bnp)bnp.href=linkNovaFichaPainel(nome,dep);
+
+  var todas=(d.visitas||[]);
+  var hoje=todayISO();
+  var qtdHoje=todas.filter(function(v){return String(v.data||'')===hoje;}).length;
+  var taxa=(r.total?Math.round((r.assinadas||0)/r.total*100):0)+'%';
+
   var set=function(id,v){var e=document.getElementById(id);if(e)e.textContent=v;};
   set('pTotal',r.total||0);
+  set('pHoje',qtdHoje);
+  set('pHojeData',formatDateBR(hoje));
   set('pMes',r.doMes||0);
   set('pMedia',r.mediaTxt||'—');
   set('pUnidQtd',r.unidades||0);
+  set('pTaxa',taxa);
   set('pAssin',r.assinadas||0);
   set('pPend',r.pendentes||0);
 
-  var canvas=document.getElementById('pChartUnid');
-  if(canvas&&typeof Chart!=='undefined'){
-    var arr=(r.porUnidade||[]);
-    if(charts['pChartUnid'])charts['pChartUnid'].destroy();
-    charts['pChartUnid']=new Chart(canvas,{
-      type:'bar',
-      data:{
-        labels:arr.map(function(x){return String(x.unidade).slice(0,24);}),
-        datasets:[{data:arr.map(function(x){return x.total;}),backgroundColor:'#003580',borderRadius:6}]
-      },
-      options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}
-    });
+  if(typeof Chart!=='undefined'){
+    var arrUnid=(r.porUnidade||[]);
+    var cvU=document.getElementById('pChartUnid');
+    if(cvU){
+      if(charts['pChartUnid'])charts['pChartUnid'].destroy();
+      charts['pChartUnid']=new Chart(cvU,{
+        type:'bar',
+        data:{
+          labels:arrUnid.map(function(x){return String(x.unidade).slice(0,24);}),
+          datasets:[{data:arrUnid.map(function(x){return x.total;}),backgroundColor:'#003580',borderRadius:6}]
+        },
+        options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}
+      });
+    }
+
+    var cvS=document.getElementById('pChartStatus');
+    if(cvS){
+      if(charts['pChartStatus'])charts['pChartStatus'].destroy();
+      charts['pChartStatus']=new Chart(cvS,{
+        type:'doughnut',
+        data:{
+          labels:['Assinadas','Pendentes'],
+          datasets:[{data:[(r.assinadas||0),(r.pendentes||0)],backgroundColor:['#16a34a','#FBC02D'],borderWidth:0}]
+        },
+        options:{responsive:true,maintainAspectRatio:false,cutout:'62%'}
+      });
+    }
+
+    var cvM=document.getElementById('pChartMes');
+    if(cvM){
+      var meses=dadosPainelMeses(todas);
+      if(charts['pChartMes'])charts['pChartMes'].destroy();
+      charts['pChartMes']=new Chart(cvM,{
+        type:'bar',
+        data:{
+          labels:meses.map(function(m){return m.label;}),
+          datasets:[{data:meses.map(function(m){return m.total;}),backgroundColor:'#009FE3',borderRadius:6}]
+        },
+        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}
+      });
+    }
   }
 
   window._painelDados=d;
@@ -2857,6 +2958,7 @@ function resetFormularioCompleto(){
   atualizarRotuloSalvar();
   document.getElementById('bannerContinuar').style.display='none';
   document.getElementById('bannerProtocolo').textContent='';
+  aplicarPrefillServidor();
 }
 
 /* ============ SINCRONIZAÇÃO ============ */
